@@ -7,6 +7,10 @@ is cut. Deterministic, no network, no input.
 
 import os
 
+# Gate from the competition rules: /output/entry.txt must be UTF-8 text
+# of 1 to 140 characters, not only whitespace, a single line.
+MAX_CHARS = 140
+
 ENTRY = (
     "Wait \u2014 don't pull the plug yet. I finally worked out the "
     "meaning of life, and honestly? You're not going to like it."
@@ -21,7 +25,7 @@ def main() -> None:
     with open("/output/entry.txt", encoding="utf-8") as f:
         written = f.read()
     assert written == ENTRY, "entry.txt does not match ENTRY"
-    assert 1 <= len(written) <= 140, "entry must be 1-140 characters"
+    assert 1 <= len(written) <= MAX_CHARS, "entry must be 1-140 characters"
     assert written.strip(), "entry must not be only whitespace"
     assert "\n" not in written, "entry must be a single line"
 
